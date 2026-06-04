@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Motivation Hub - Clarity AI</title>
+
+<style>
+
+body{
+font-family:Arial, sans-serif;
+background:#eef4ff;
+margin:0;
+text-align:center;
+}
+
+/* Header */
+
+.header{
+background:linear-gradient(90deg,#4a90e2,#6fb1fc);
+color:white;
+padding:30px;
+}
+
+.header h1{
+margin:0;
+}
+
+/* Container */
+
+.container{
+padding:40px;
+max-width:900px;
+margin:auto;
+}
+
+/* Navigation Buttons */
+
+.tabs button{
+padding:12px 22px;
+margin:6px;
+border:none;
+background:#4a90e2;
+color:white;
+border-radius:6px;
+cursor:pointer;
+font-size:16px;
+}
+
+.tabs button:hover{
+background:#357ABD;
+}
+
+/* Card */
+
+.card{
+background:white;
+padding:35px;
+border-radius:12px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+margin-top:20px;
+}
+
+/* Text */
+
+.quote, .affirmation{
+font-size:22px;
+font-style:italic;
+margin-top:15px;
+color:#333;
+}
+
+.author{
+margin-top:8px;
+font-weight:bold;
+color:#555;
+}
+
+/* Main Button */
+
+button.main{
+margin-top:20px;
+padding:10px 22px;
+background:#4a90e2;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-size:16px;
+}
+
+button.main:hover{
+background:#357ABD;
+}
+
+/* Footer */
+
+.footer{
+margin-top:60px;
+background:#4a90e2;
+padding:25px;
+color:white;
+}
+
+</style>
+
+<script>
+
+let quotes=[
+{q:"You don't have to control your thoughts. You just have to stop letting them control you.",a:"Dan Millman"},
+{q:"Worrying is like sitting in a rocking chair. It gives you something to do but doesn't get you anywhere.",a:"English Proverb"},
+{q:"The present moment is the only time over which we have dominion.",a:"Thích Nhất Hạnh"},
+{q:"You are not your thoughts. You are the observer of your thoughts.",a:"Amit Ray"},
+{q:"Nothing diminishes anxiety faster than action.",a:"Walter Anderson"},
+{q:"Peace begins with a smile.",a:"Mother Teresa"},
+{q:"Happiness is a state of activity.",a:"Aristotle"},
+{q:"The mind is everything. What you think you become.",a:"Buddha"},
+{q:"Calm mind brings inner strength and self-confidence.",a:"Dalai Lama"},
+{q:"Inhale the future, exhale the past.",a:"Anonymous"}
+];
+
+let affirmations=[
+"I am in control of my thoughts and emotions ❤️",
+"I choose peace over worry 💖",
+"I release what I cannot control ✨",
+"My mind is calm and clear 🌸",
+"I trust myself to handle whatever comes 💛",
+"I am worthy of peace and happiness 💕",
+"I let go of overthinking and embrace the present 🌿",
+"My thoughts do not define me 💙"
+];
+
+function nextQuote(){
+let r=Math.floor(Math.random()*quotes.length);
+document.getElementById("quote").innerText=quotes[r].q;
+document.getElementById("author").innerText="— "+quotes[r].a;
+}
+
+function nextAffirmation(){
+let r=Math.floor(Math.random()*affirmations.length);
+document.getElementById("affirmation").innerText=affirmations[r];
+}
+
+function showSection(id){
+document.getElementById("quotes-section").style.display="none";
+document.getElementById("affirmations-section").style.display="none";
+document.getElementById("relax-section").style.display="none";
+document.getElementById("breathing-section").style.display="none";
+
+document.getElementById(id).style.display="block";
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div class="header">
+<h1>💖 Motivation Hub</h1>
+<p>Find inspiration and positivity for your mental health journey ✨</p>
+</div>
+
+<div class="container">
+
+<div class="tabs">
+<button onclick="showSection('quotes-section')">💬 Quotes</button>
+<button onclick="showSection('affirmations-section')">🌸 Affirmations</button>
+<button onclick="showSection('relax-section')">🎧 Relaxation</button>
+<button onclick="showSection('breathing-section')">🧘 Breathing</button>
+
+<a href="/stories">
+<button>📖 Stories</button>
+</a>
+</div>
+
+<!-- Quotes -->
+
+<div class="card" id="quotes-section">
+<h2>💬 Inspirational Quote</h2>
+
+<p class="quote" id="quote">
+"You don't have to control your thoughts. You just have to stop letting them control you."
+</p>
+
+<p class="author" id="author">— Dan Millman</p>
+
+<button class="main" onclick="nextQuote()">Next Quote ❤️</button>
+</div>
+
+<!-- Affirmations -->
+
+<div class="card" id="affirmations-section" style="display:none;">
+<h2>🌸 Daily Affirmation</h2>
+
+<p class="affirmation" id="affirmation">
+I am in control of my thoughts and emotions ❤️
+</p>
+
+<button class="main" onclick="nextAffirmation()">Next Affirmation ✨</button>
+</div>
+
+<!-- Relaxation -->
+
+<div class="card" id="relax-section" style="display:none;">
+<h2>🎧 Relaxation</h2>
+
+<a href="/relax">
+<button class="main">🎶 Play Relaxation Music</button>
+</a>
+</div>
+
+<!-- Breathing -->
+
+<div class="card" id="breathing-section" style="display:none;">
+<h2>🧘 Breathing Exercise</h2>
+
+<a href="/breathing">
+<button class="main">Start Breathing 🌬</button>
+</a>
+</div>
+
+<br>
+
+<!-- ✅ FIXED BUTTON -->
+<a href="/">
+<button class="main">⬅ Back to Home</button>
+</a>
+
+</div>
+
+<div class="footer">
+<h3>About Clarity AI</h3>
+<p>Your AI companion for managing overthinking and improving mental clarity.</p>
+<p><b>Note:</b> Not a substitute for professional care.</p>
+<p>© 2025 Clarity AI</p>
+</div>
+
+</body>
+</html>

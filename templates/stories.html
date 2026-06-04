@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Motivational Stories - Clarity AI</title>
+
+<style>
+
+body{
+font-family:Arial, sans-serif;
+background:#eaf6ff;
+margin:0;
+text-align:center;
+}
+
+/* Header */
+
+.header{
+background:#87ceeb;
+color:white;
+padding:30px;
+}
+
+/* Container */
+
+.container{
+max-width:900px;
+margin:auto;
+padding:40px;
+}
+
+/* Story Card */
+
+.card{
+background:white;
+padding:40px;
+border-radius:12px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+text-align:left;
+}
+
+/* Title */
+
+.story-title{
+font-size:26px;
+font-weight:bold;
+margin-bottom:15px;
+}
+
+/* Story Text */
+
+.story-text{
+font-size:18px;
+line-height:1.7;
+color:#444;
+}
+
+/* Button */
+
+button{
+margin-top:25px;
+padding:12px 25px;
+border:none;
+background:#4CAF50;
+color:white;
+font-size:16px;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#45a049;
+}
+
+.back{
+background:#5dade2;
+}
+
+.back:hover{
+background:#3498db;
+}
+
+.footer{
+margin-top:50px;
+background:#87ceeb;
+padding:20px;
+color:white;
+}
+
+</style>
+
+<script>
+
+let stories=[
+
+{
+title:"Sarah's Journey to Mental Clarity",
+text:`For many years Sarah felt trapped inside her own thoughts. She would analyze every conversation she had with people. If someone didn't reply quickly to a message, she would imagine the worst. Her mind constantly created problems that didn't really exist.
+
+One day she attended a small workshop about mindfulness. The speaker explained something that changed her life: “Thoughts are not facts. They are just mental events.”
+
+Sarah began practicing a simple breathing exercise every morning for five minutes. At first it was difficult. Her mind kept wandering. But slowly she learned to observe her thoughts instead of reacting to them.
+
+Months later she realized something amazing. The thoughts were still there, but they no longer controlled her. She learned that peace doesn't come from eliminating thoughts—it comes from learning how to let them pass.`
+
+},
+
+{
+title:"Michael's Path to Self-Acceptance",
+text:`Michael was known as a perfectionist. At work he double-checked every detail again and again. At night he replayed every mistake he made during the day.
+
+This constant overthinking made him mentally exhausted. He believed that if he stopped worrying, something bad would happen.
+
+A therapist gave him a simple exercise: write down every worry in a notebook. Michael began doing this every evening. Seeing his worries on paper helped him understand that most of them were repetitive and unrealistic.
+
+He also started jogging every morning. The rhythm of his breathing and footsteps helped quiet his mind.
+
+Over time Michael realized that perfection was impossible. What mattered was effort and learning. The day he accepted that mistakes are part of life, his mind finally began to feel lighter.`
+
+},
+
+{
+title:"The Student Who Learned to Trust the Process",
+text:`A university student constantly worried about the future. Exams, grades, career decisions—everything felt overwhelming.
+
+Instead of studying, he often spent hours thinking about what might go wrong. His mentor noticed this and told him something simple: “Focus on the next step, not the entire staircase.”
+
+The student began setting very small daily goals. Instead of worrying about the entire semester, he focused on finishing one assignment at a time.
+
+Every completed task gave him a small boost of confidence.
+
+After a few months he noticed that his anxiety had decreased significantly. He discovered that action is the best cure for overthinking. Progress happens when we move forward, even in small steps.`
+
+},
+
+{
+title:"Learning to Let Go",
+text:`A young woman constantly compared herself to others. Social media made her feel like everyone else was living a better life.
+
+She started believing she wasn't good enough.
+
+One day she decided to take a break from social media and focus on herself. She began writing three things she was grateful for every day.
+
+At first the list was small—good weather, a supportive friend, a peaceful walk.
+
+But gradually she began noticing more positive things in her life. Gratitude shifted her focus away from comparison and toward appreciation.
+
+She realized that happiness doesn't come from having a perfect life. It comes from noticing the good that already exists.`
+
+}
+
+];
+
+let currentStory = 0;
+
+function nextStory(){
+
+currentStory = (currentStory + 1) % stories.length;
+
+document.getElementById("title").innerText = stories[currentStory].title;
+document.getElementById("text").innerText = stories[currentStory].text;
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div class="header">
+<h1>📖 Motivational Stories</h1>
+<p>Real stories to inspire calm minds and positive thinking</p>
+</div>
+
+<div class="container">
+
+<div class="card">
+
+<div class="story-title" id="title">
+Sarah's Journey to Mental Clarity
+</div>
+
+<div class="story-text" id="text">
+For many years Sarah felt trapped inside her own thoughts. She would analyze every conversation she had with people and constantly imagine negative outcomes.
+</div>
+
+<button onclick="nextStory()">Next Story ✨</button>
+
+<br><br>
+
+<a href="/motivation">
+<button class="back">⬅ Back to Motivation Hub</button>
+</a>
+
+</div>
+
+</div>
+
+<div class="footer">
+<p>© 2025 Clarity AI</p>
+<p>Your companion for mental clarity and emotional wellbeing.</p>
+</div>
+
+</body>
+</html>
+

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Overthinking Self Assessment</title>
+
+<style>
+/* ===== Body & Container ===== */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #e3f2fd; /* soft sky-blue */
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 90%;
+    max-width: 900px;
+    margin: 50px auto;
+    background: #ffffff;
+    padding: 40px 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+/* ===== Header ===== */
+h1 {
+    text-align: center;
+    margin-bottom: 5px;
+    color: #0d47a1; /* deep blue */
+}
+
+.subtitle {
+    text-align: center;
+    color: #1976d2; /* medium blue */
+    margin-bottom: 35px;
+    font-size: 18px;
+}
+
+/* ===== Question Styles ===== */
+.question {
+    margin-bottom: 25px;
+    padding: 20px;
+    border-left: 5px solid #64b5f6; /* light blue accent */
+    border-radius: 8px;
+    background: #f1f8ff; /* very light blue */
+}
+
+.question p {
+    margin: 0 0 12px 0;
+    font-size: 16px;
+    color: #0d47a1; /* deep blue for question text */
+}
+
+/* ===== Options ===== */
+.options label {
+    display: inline-block;
+    margin-right: 20px;
+    margin-bottom: 5px;
+    font-size: 15px;
+    cursor: pointer;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    background: #e3f2fd;
+    border: 1px solid #90caf9;
+}
+
+.options input[type="radio"] {
+    margin-right: 6px;
+    accent-color: #1976d2; /* modern blue radio button */
+}
+
+.options label:hover {
+    background: #bbdefb;
+}
+
+/* ===== Progress Bar ===== */
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #cfd8dc;
+    border-radius: 5px;
+    margin-bottom: 30px;
+}
+
+.progress {
+    height: 10px;
+    background: #2196f3;
+    width: 0%;
+    border-radius: 5px;
+    transition: width 0.3s ease;
+}
+
+/* ===== Submit Button ===== */
+button {
+    display: block;
+    margin: 30px auto;
+    padding: 14px 35px;
+    font-size: 17px;
+    background: #1976d2;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: #1565c0;
+    transform: translateY(-2px);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Overthinking Self Assessment</h1>
+<p class="subtitle">Answer the following questions honestly to evaluate your thinking patterns.</p>
+
+<div class="progress-bar">
+    <div class="progress" id="progress"></div>
+</div>
+
+<form action="/result" method="POST" id="testForm">
+
+<!-- Questions will be dynamically inserted here -->
+
+<script>
+let questions = [
+"I find it difficult to stop thinking about problems.",
+"I replay past conversations in my mind repeatedly.",
+"I worry about future situations that may go wrong.",
+"I struggle to relax because of constant thinking.",
+"I analyze situations too much before making decisions.",
+"I often think about mistakes I made in the past.",
+"I feel mentally tired due to too many thoughts.",
+"I find it difficult to sleep because of thinking.",
+"I worry about things that may never happen.",
+"I overanalyze conversations with others.",
+"I feel anxious when I cannot control my thoughts.",
+"I think about the worst-case scenario often.",
+"I find it difficult to focus due to constant thinking.",
+"I compare my decisions with others frequently.",
+"I worry about people's opinions about me.",
+"I rethink my decisions repeatedly.",
+"I feel overwhelmed by my thoughts.",
+"I get stressed thinking about small problems.",
+"I struggle to stay in the present moment.",
+"I think about problems even when relaxing.",
+"I worry about making mistakes.",
+"I feel nervous about future outcomes.",
+"I constantly evaluate my actions.",
+"I find it hard to stop worrying.",
+"I think too deeply about everyday situations."
+];
+
+let form = document.getElementById("testForm");
+
+for (let i = 0; i < questions.length; i++) {
+    let q = document.createElement("div");
+    q.className = "question";
+
+    q.innerHTML = `
+    <p><b>${i+1}. ${questions[i]}</b></p>
+    <div class="options">
+        <label><input type="radio" name="q${i}" value="0" required> Never</label>
+        <label><input type="radio" name="q${i}" value="1"> Rarely</label>
+        <label><input type="radio" name="q${i}" value="2"> Sometimes</label>
+        <label><input type="radio" name="q${i}" value="3"> Often</label>
+        <label><input type="radio" name="q${i}" value="4"> Always</label>
+    </div>
+    `;
+
+    form.appendChild(q);
+}
+</script>
+
+<button type="submit">Submit Assessment</button>
+</form>
+
+</div>
+
+<script>
+let radios = document.querySelectorAll("input[type=radio]");
+
+radios.forEach(r => {
+    r.addEventListener("change", updateProgress);
+});
+
+function updateProgress() {
+    let answered = new Set();
+    radios.forEach(r => {
+        if (r.checked) {
+            answered.add(r.name);
+        }
+    });
+    let percent = (answered.size / questions.length) * 100;
+    document.getElementById("progress").style.width = percent + "%";
+}
+</script>
+
+</body>
+</html>

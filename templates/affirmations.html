@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Affirmations - Clarity AI</title>
+
+<style>
+
+body{
+font-family:Arial, sans-serif;
+background:#eaf6ff;
+text-align:center;
+padding:60px;
+}
+
+.container{
+background:white;
+padding:40px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+max-width:600px;
+margin:auto;
+}
+
+h1{
+color:#333;
+}
+
+.affirmation{
+font-size:22px;
+margin-top:20px;
+color:#2c7fb8;
+font-weight:bold;
+}
+
+button{
+margin-top:25px;
+padding:10px 20px;
+background:#5dade2;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+font-size:16px;
+}
+
+button:hover{
+background:#3498db;
+}
+
+</style>
+
+<script>
+
+let affirmations = [
+"I am calm and in control of my thoughts.",
+"I choose peace over overthinking.",
+"My mind is clear and focused.",
+"I trust myself and my decisions.",
+"I deserve happiness and peace.",
+"I release negative thoughts easily.",
+"I am becoming stronger every day.",
+"I allow myself to relax and breathe.",
+"I believe in my ability to grow.",
+"My mind is peaceful and balanced."
+];
+
+function newAffirmation(){
+
+let random = Math.floor(Math.random()*affirmations.length);
+
+document.getElementById("text").innerText = affirmations[random];
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Positive Affirmations</h1>
+
+<p class="affirmation" id="text">
+I am calm and in control of my thoughts.
+</p>
+
+<button onclick="newAffirmation()">New Affirmation</button>
+
+<br><br>
+
+<a href="/dashboard">
+<button>⬅ Back to Dashboard</button>
+</a>
+
+</div>
+
+</body>
+</html>
+

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Relaxation Sounds - Clarity AI</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:linear-gradient(135deg,#4CAF50,#2ecc71);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+color:white;
+}
+
+.container{
+background:rgba(255,255,255,0.15);
+padding:40px;
+border-radius:15px;
+text-align:center;
+width:420px;
+backdrop-filter:blur(10px);
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2{
+margin-bottom:10px;
+}
+
+.sound{
+margin:25px 0;
+}
+
+button{
+padding:8px 16px;
+border:none;
+border-radius:6px;
+background:white;
+color:#4CAF50;
+font-weight:bold;
+cursor:pointer;
+margin:5px;
+}
+
+button:hover{
+background:#eee;
+}
+
+/* BACK BUTTON */
+.back{
+display:inline-block;
+margin-top:25px;
+padding:10px 18px;
+background:#333;
+color:white;
+border-radius:8px;
+text-decoration:none;
+}
+
+.back:hover{
+background:#000;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🎧 Relaxation Sounds</h2>
+<p>Play calming sounds to relax your mind</p>
+
+<!-- 🌧 Rain -->
+
+<div class="sound">
+<h3>🌧 Rain Sound</h3>
+<button onclick="playRain()">▶ Play</button>
+<button onclick="pauseRain()">⏸ Pause</button>
+
+<audio id="rain">
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_9c3f1b4d79.mp3" type="audio/mpeg">
+</audio>
+</div>
+
+<!-- 🌊 Ocean -->
+
+<div class="sound">
+<h3>🌊 Ocean Waves</h3>
+<button onclick="playOcean()">▶ Play</button>
+<button onclick="pauseOcean()">⏸ Pause</button>
+
+<audio id="ocean">
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_d0d2b8f6c2.mp3" type="audio/mpeg">
+</audio>
+</div>
+
+<!-- 🧘 Meditation -->
+
+<div class="sound">
+<h3>🧘 Meditation Music</h3>
+<button onclick="playMusic()">▶ Play</button>
+<button onclick="pauseMusic()">⏸ Pause</button>
+
+<audio id="music">
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_8e8d4d6e55.mp3" type="audio/mpeg">
+</audio>
+</div>
+
+<!-- BACK TO HOME -->
+
+<a href="/" class="back">⬅ Back to Home</a>
+
+</div>
+
+<script>
+
+let rain = document.getElementById("rain");
+let ocean = document.getElementById("ocean");
+let music = document.getElementById("music");
+
+function stopAll(){
+rain.pause();
+ocean.pause();
+music.pause();
+}
+
+function playRain(){
+stopAll();
+rain.play();
+}
+
+function pauseRain(){
+rain.pause();
+}
+
+function playOcean(){
+stopAll();
+ocean.play();
+}
+
+function pauseOcean(){
+ocean.pause();
+}
+
+function playMusic(){
+stopAll();
+music.play();
+}
+
+function pauseMusic(){
+music.pause();
+}
+
+</script>
+
+</body>
+</html>

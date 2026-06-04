@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+
+<title>Clarity AI - Breathing Therapy</title>
+
+<style>
+
+body{
+font-family:Arial, sans-serif;
+margin:0;
+background:linear-gradient(135deg,#4CAF50,#2ecc71);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+color:white;
+text-align:center;
+}
+
+.container{
+background:rgba(255,255,255,0.1);
+padding:50px;
+border-radius:15px;
+backdrop-filter:blur(10px);
+width:400px;
+}
+
+h1{
+margin-bottom:10px;
+}
+
+p{
+opacity:0.9;
+}
+
+.circle{
+width:200px;
+height:200px;
+border-radius:50%;
+background:white;
+margin:40px auto;
+display:flex;
+justify-content:center;
+align-items:center;
+color:#4CAF50;
+font-size:22px;
+font-weight:bold;
+transition:all 4s ease-in-out;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:6px;
+background:white;
+color:#4CAF50;
+font-weight:bold;
+cursor:pointer;
+margin-top:10px;
+}
+
+button:hover{
+background:#eee;
+}
+
+a{
+display:block;
+margin-top:20px;
+color:white;
+text-decoration:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🧘 Breathing Therapy</h1>
+
+<p>Follow the breathing guide to calm your mind</p>
+
+<div class="circle" id="circle">Start</div>
+
+<button onclick="startBreathing()">Start Exercise</button>
+
+<a href="/dashboard">⬅ Back to Dashboard</a>
+
+</div>
+
+<script>
+
+let steps = ["Breathe In","Hold","Breathe Out"];
+let i = 0;
+
+function startBreathing(){
+
+setInterval(function(){
+
+let circle = document.getElementById("circle");
+
+circle.innerText = steps[i];
+
+if(steps[i] == "Breathe In"){
+circle.style.transform = "scale(1.5)";
+}
+else if(steps[i] == "Hold"){
+circle.style.transform = "scale(1.5)";
+}
+else{
+circle.style.transform = "scale(1)";
+}
+
+i++;
+
+if(i >= steps.length){
+i = 0;
+}
+
+},4000);
+
+}
+
+</script>
+
+</body>
+</html>

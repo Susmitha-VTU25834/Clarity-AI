@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Your Progress - Clarity AI</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f5f8fc;
+margin:0;
+}
+
+.navbar{
+background:#ffffff;
+padding:15px;
+box-shadow:0 2px 6px rgba(0,0,0,0.1);
+text-align:center;
+}
+
+.navbar a{
+margin:0 15px;
+text-decoration:none;
+color:#333;
+font-weight:bold;
+}
+
+.header{
+text-align:center;
+padding:40px;
+}
+
+.cards{
+display:flex;
+justify-content:center;
+gap:25px;
+flex-wrap:wrap;
+margin-bottom:40px;
+}
+
+.card{
+background:white;
+padding:25px;
+width:220px;
+border-radius:10px;
+text-align:center;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.card h1{
+color:#4CAF50;
+margin:0;
+}
+
+.chart-box{
+width:80%;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.history{
+width:70%;
+margin:40px auto;
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.delete-btn{
+background:red;
+color:white;
+border:none;
+padding:6px 12px;
+border-radius:5px;
+cursor:pointer;
+}
+
+.footer{
+background:#f0f4f8;
+padding:40px;
+margin-top:40px;
+text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+<a href="/">Home</a>
+<a href="/test">Take Test</a>
+<a href="/motivation">Motivation</a>
+<a href="/breathing">Tools</a>
+<a href="/progress">Progress</a>
+<a href="/login">Sign In</a>
+</div>
+
+<!-- HEADER -->
+
+<div class="header">
+<h1>Your Progress</h1>
+<p>Track your mental health journey and celebrate your achievements</p>
+</div>
+
+<!-- CARDS -->
+
+<div class="cards">
+
+<div class="card">
+<h1>{{ streak }}</h1>
+<p>Current Streak</p>
+</div>
+
+<div class="card">
+<h1>{{ avg_score }}%</h1>
+<p>Average Score</p>
+</div>
+
+<div class="card">
+<h1>{{ change }}%</h1>
+<p>Latest Change</p>
+</div>
+
+</div>
+
+<!-- GRAPH -->
+
+<div class="chart-box">
+
+<h2>Overthinking Level Over Time</h2>
+
+<canvas id="progressChart"></canvas>
+
+<p>Lower scores indicate less overthinking — that's progress! 🌟</p>
+
+</div>
+
+<!-- DELETE ALL BUTTON -->
+
+<div style="text-align:center;margin-top:20px;">
+<a href="/delete_history" onclick="return confirm('Delete all history?')">
+<button class="delete-btn">🗑 Delete All History</button>
+</a>
+</div>
+
+<!-- HISTORY -->
+
+<div class="history">
+
+<h2>Test History</h2>
+
+{% if history %}
+
+{% for item in history %}
+
+<p>
+<b>{{item.score}}% - {{item.level}}</b><br>
+{{item.date}}
+
+<br>
+
+<a href="/delete_one/{{item.id}}" onclick="return confirm('Delete this record?')">
+<button class="delete-btn">Delete</button>
+</a>
+
+</p>
+
+<hr>
+
+{% endfor %}
+
+{% else %}
+
+<p>No data available</p>
+
+{% endif %}
+
+</div>
+
+<!-- FOOTER -->
+
+<div class="footer">
+<h3>About Clarity AI</h3>
+<p>Your mental health assistant</p>
+<p>© 2025 Clarity AI</p>
+</div>
+
+<!-- SAFE DATA -->
+
+<div id="scores-data" data-scores='{{ scores | tojson }}'></div>
+
+<!-- GRAPH SCRIPT -->
+
+<script>
+
+let scoresText = document.getElementById("scores-data").dataset.scores;
+let scores = scoresText ? JSON.parse(scoresText) : [];
+
+let labels = [];
+
+for(let i = 0; i < scores.length; i++){
+    labels.push("Test " + (i+1));
+}
+
+const ctx = document.getElementById("progressChart").getContext("2d");
+
+new Chart(ctx, {
+    type: "line",
+    data: {
+        labels: labels,
+        datasets: [{
+            label: "Overthinking Score",
+            data: scores,
+            borderWidth: 3,
+            tension: 0.4
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                min: 0,
+                max: 100
+            }
+        }
+    }
+});
+
+</script>
+
+</body>
+</html>

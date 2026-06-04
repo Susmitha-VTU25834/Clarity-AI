@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sign In - Clarity AI</title>
+
+<style>
+
+body{
+font-family:Arial, sans-serif;
+background:linear-gradient(to right,#6dd5ed,#2193b0);
+margin:0;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+/* LOGIN BOX */
+
+.container{
+background:white;
+padding:40px;
+width:320px;
+border-radius:12px;
+box-shadow:0 6px 15px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+.container h2{
+margin-bottom:20px;
+color:#333;
+}
+
+/* INPUTS */
+
+input{
+width:90%;
+padding:12px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:6px;
+font-size:14px;
+}
+
+/* BUTTON */
+
+button{
+width:95%;
+padding:12px;
+background:#4CAF50;
+color:white;
+border:none;
+border-radius:6px;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#45a049;
+}
+
+/* LINKS */
+
+.links{
+margin-top:15px;
+}
+
+.links a{
+text-decoration:none;
+color:#2193b0;
+font-size:14px;
+}
+
+.links a:hover{
+text-decoration:underline;
+}
+
+/* FOOTER */
+
+.footer{
+margin-top:20px;
+font-size:12px;
+color:#777;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🔐 Sign In</h2>
+
+<form method="POST" action="/login">
+
+<input type="email" name="email" placeholder="Email" required>
+
+<input type="password" name="password" placeholder="Password" required>
+
+<button type="submit">Login</button>
+
+</form>
+
+<div class="links">
+
+<p>Don't have an account? <a href="/signup">Sign Up</a></p>
+
+<p><a href="/">⬅ Back to Home</a></p>
+
+</div>
+
+<div class="footer">
+<p>© 2025 Clarity AI</p>
+</div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Quotes - Clarity AI</title>
+
+<style>
+
+body{
+font-family:Arial, sans-serif;
+background:#eaf6ff;
+margin:0;
+text-align:center;
+}
+
+.header{
+background:#87ceeb;
+padding:20px;
+color:white;
+}
+
+.container{
+padding:40px;
+max-width:900px;
+margin:auto;
+}
+
+.card{
+background:white;
+padding:35px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.quote{
+font-size:22px;
+font-style:italic;
+margin-top:20px;
+color:#333;
+}
+
+.author{
+margin-top:10px;
+font-weight:bold;
+color:#555;
+}
+
+button{
+margin-top:20px;
+padding:10px 20px;
+background:#5dade2;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+font-size:16px;
+}
+
+button:hover{
+background:#3498db;
+}
+
+.list{
+margin-top:30px;
+text-align:left;
+max-width:600px;
+margin-left:auto;
+margin-right:auto;
+}
+
+.list p{
+margin:12px 0;
+}
+
+.footer{
+margin-top:60px;
+background:#87ceeb;
+padding:20px;
+color:white;
+}
+
+</style>
+
+<script>
+
+let quotes = [
+{q:"You don't have to control your thoughts. You just have to stop letting them control you.",a:"Dan Millman"},
+{q:"Worrying is like sitting in a rocking chair. It gives you something to do but doesn't get you anywhere.",a:"English Proverb"},
+{q:"The present moment is the only time over which we have dominion.",a:"Thích Nhất Hạnh"},
+{q:"You are not your thoughts. You are the observer of your thoughts.",a:"Amit Ray"},
+{q:"Nothing diminishes anxiety faster than action.",a:"Walter Anderson"},
+{q:"Peace begins with a smile.",a:"Mother Teresa"},
+{q:"Happiness is a state of activity.",a:"Aristotle"},
+{q:"The mind is everything. What you think you become.",a:"Buddha"},
+{q:"Do not dwell in the past, do not dream of the future, concentrate the mind on the present moment.",a:"Buddha"},
+{q:"Every morning we are born again. What we do today is what matters most.",a:"Buddha"},
+{q:"Calm mind brings inner strength and self-confidence.",a:"Dalai Lama"},
+{q:"Inhale the future, exhale the past.",a:"Anonymous"},
+{q:"Anxiety happens when you think you have to figure everything out all at once.",a:"Unknown"},
+{q:"Life is 10% what happens to us and 90% how we react to it.",a:"Charles R. Swindoll"},
+{q:"When you arise in the morning think of what a privilege it is to be alive.",a:"Marcus Aurelius"}
+];
+
+function nextQuote(){
+
+let random = Math.floor(Math.random()*quotes.length);
+
+document.getElementById("quote").innerText = quotes[random].q;
+document.getElementById("author").innerText = "— " + quotes[random].a;
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div class="header">
+
+<h1>Motivation Hub</h1>
+<p>Find inspiration and encouragement to calm your mind</p>
+
+</div>
+
+<div class="container">
+
+<div class="card">
+
+<p class="quote" id="quote">
+"You don't have to control your thoughts. You just have to stop letting them control you."
+</p>
+
+<p class="author" id="author">— Dan Millman</p>
+
+<button onclick="nextQuote()">Next Quote</button>
+
+<div class="list">
+
+<h3>All Quotes</h3>
+
+<p>"You don't have to control your thoughts. You just have to stop letting them control you." — Dan Millman</p>
+<p>"Worrying is like sitting in a rocking chair. It gives you something to do but doesn't get you anywhere." — English Proverb</p>
+<p>"The present moment is the only time over which we have dominion." — Thích Nhất Hạnh</p>
+<p>"You are not your thoughts. You are the observer of your thoughts." — Amit Ray</p>
+<p>"Nothing diminishes anxiety faster than action." — Walter Anderson</p>
+<p>"Peace begins with a smile." — Mother Teresa</p>
+<p>"Happiness is a state of activity." — Aristotle</p>
+<p>"The mind is everything. What you think you become." — Buddha</p>
+<p>"Do not dwell in the past, do not dream of the future, concentrate the mind on the present moment." — Buddha</p>
+<p>"Every morning we are born again. What we do today is what matters most." — Buddha</p>
+<p>"Calm mind brings inner strength and self-confidence." — Dalai Lama</p>
+<p>"Inhale the future, exhale the past." — Anonymous</p>
+<p>"Anxiety happens when you think you have to figure everything out all at once." — Unknown</p>
+<p>"Life is 10% what happens to us and 90% how we react to it." — Charles R. Swindoll</p>
+<p>"When you arise in the morning think of what a privilege it is to be alive." — Marcus Aurelius</p>
+
+</div>
+
+<br>
+
+<a href="/motivation">
+<button>⬅ Back to Motivation</button>
+</a>
+
+</div>
+
+</div>
+
+<div class="footer">
+
+<h3>About Clarity AI</h3>
+
+<p>Your compassionate AI companion for managing overthinking and improving mental clarity.</p>
+
+<p><b>Important Note:</b> Clarity AI is a supportive tool and not a substitute for professional mental health care.</p>
+
+<p>© 2025 Clarity AI</p>
+
+</div>
+
+</body>
+
+</html>
+```

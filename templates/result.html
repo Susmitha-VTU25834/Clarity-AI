@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Your Result</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg,#667eea,#764ba2);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+margin:0;
+}
+
+.container{
+background:white;
+padding:40px;
+border-radius:12px;
+text-align:center;
+width:450px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+h1{
+color:#333;
+margin-bottom:10px;
+}
+
+.score{
+font-size:40px;
+font-weight:bold;
+color:#4CAF50;
+margin:20px 0;
+}
+
+.level{
+font-size:22px;
+color:#555;
+margin-bottom:30px;
+}
+
+button{
+padding:12px 20px;
+margin:8px;
+border:none;
+border-radius:6px;
+font-size:16px;
+cursor:pointer;
+}
+
+.progress{
+background:#3498db;
+color:white;
+}
+
+.home{
+background:#4CAF50;
+color:white;
+}
+
+.logout{
+background:#e74c3c;
+color:white;
+}
+
+button:hover{
+opacity:0.9;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Your Assessment Result</h1>
+
+<p>Your Total Score</p>
+
+<div class="score">
+{{ score }} / 25
+</div>
+
+<div class="level">
+Stress Level: <b>{{ level }}</b>
+</div>
+
+<p>
+This test measures physical symptoms related to stress and overthinking.
+Use your results to understand your stress patterns and improve your wellbeing.
+</p>
+
+<br>
+
+<a href="/progress">
+<button class="progress">View Progress Chart</button>
+</a>
+
+<a href="/">
+<button class="home">Back Home</button>
+</a>
+
+<a href="/logout">
+<button class="logout">Logout</button>
+</a>
+<a href="/motivation">
+<button>Motivation Tools</button>
+</a>
+
+</div>
+
+</body>
+</html>
